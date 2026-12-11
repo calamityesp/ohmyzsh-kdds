@@ -1,0 +1,25 @@
+#! /usr/bin/env bash
+
+###############################
+# Script: bastion
+# Purpose: Grasshopper bastion envioronment accessor
+###############################
+
+set -euo pipefail
+
+# ---------- globals ----------
+# VARS ONLY
+
+# ---------- functions ----------
+# helper functions only
+
+# ---------- checks ----------
+# sudo / OS / prerequisites
+
+# ---------- main ----------
+# ordered execution
+
+# ---------- exit ----------
+# final message / cleanup
+
+

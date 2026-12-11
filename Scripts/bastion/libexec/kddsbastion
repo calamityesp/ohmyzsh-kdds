@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+set timeout 1
+
+spawn ssh ec2-user@3.215.216.169
+expect "bash-4.2$"
+send "sudo su -\r"
+expect "root@ip-172-31-3-114 ~]#"
+send "ssh -i DevDishOnline.pem ec2-user@172.31.172.229 \r"
+expect "ec2-user@ip-172-31-172-229 ~"
+send "sudo su - \r"
+expect "root@ip-172-31-172-229 ~"
+interact

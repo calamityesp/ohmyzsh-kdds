@@ -1,0 +1,7 @@
+#!/usr/bin/expect -f
+set timeout 1
+
+spawn ssh ec2-user@54.167.185.108
+expect "ec2-user@ip-10-250-101-136 ~"
+interact
+

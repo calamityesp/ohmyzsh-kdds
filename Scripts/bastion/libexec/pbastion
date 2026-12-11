@@ -1,0 +1,8 @@
+#!/usr/bin/expect -f
+set timeout 1
+
+spawn ssh -o ServerAliveInterval=59 ec2-user@pgh-ops01.dishanywhere.com
+expect "ec2-user@pgh-ops01 ~"
+send "sudo su -\r"
+expect "root@pgh-ops01 ~"
+interact

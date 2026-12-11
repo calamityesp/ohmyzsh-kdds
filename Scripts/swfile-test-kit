@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Starter shim: the ATV swfile test scripts now live in a self-contained module.
+#
+#   software-rollout-core/tools/swfile-test-kit
+#
+# This shim just forwards to that module's entrypoint so muscle memory still
+# works from the old Scripts/ location. Prefer calling the module directly.
+#
+# Usage (same as the module):
+#   ./swfile-test-kit upload --secure
+#   ./swfile-test-kit upload --nonsecure
+#   ./swfile-test-kit cleanup
+#   ./swfile-test-kit config
+#
+# Override the module location with SWFILE_TEST_KIT_HOME if you moved it.
+
+set -euo pipefail
+
+# Common locations to search for the module (first hit wins).
+CANDIDATES=(
+  "${SWFILE_TEST_KIT_HOME:-}"
+  "${HOME}/.oh-my-zsh-kdds/Projects/Grasshopper/software-rollout-core/tools/swfile-test-kit"
+  "${HOME}/Grasshopper/software-rollout-core/tools/swfile-test-kit"
+)
+
+KIT=""
+for c in "${CANDIDATES[@]}"; do
+  if [[ -n "${c}" && -x "${c}/swfile-test-kit" ]]; then
+    KIT="${c}/swfile-test-kit"
+    break
+  fi
+done
+
+if [[ -z "${KIT}" ]]; then
+  echo "error: swfile-test-kit module not found." >&2
+  echo "Set SWFILE_TEST_KIT_HOME to the module directory, e.g.:" >&2
+  echo "  export SWFILE_TEST_KIT_HOME=/path/to/software-rollout-core/tools/swfile-test-kit" >&2
+  exit 1
+fi
+
+exec "${KIT}" "$@"
